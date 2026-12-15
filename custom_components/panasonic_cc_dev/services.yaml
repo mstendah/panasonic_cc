@@ -10,7 +10,7 @@ set_horizontal_swing_mode:
 set_weekly_timer_day:
   target:
     entity:
-      integration: panasonic_cc
+      integration: panasonic_cc_dev
       domain: switch
   fields:
     weekdays:
@@ -40,7 +40,7 @@ set_weekly_timer_day:
 set_aquarea_weekly_timer_day:
   target:
     entity:
-      integration: panasonic_cc
+      integration: panasonic_cc_dev
       domain: switch
   fields:
     weekdays:
@@ -70,7 +70,7 @@ set_aquarea_weekly_timer_day:
 apply_aquarea_favorite_schedule:
   target:
     entity:
-      integration: panasonic_cc
+      integration: panasonic_cc_dev
       domain: switch
   fields:
     name:
@@ -86,7 +86,7 @@ apply_aquarea_favorite_schedule:
 set_hws_weekly_schedule:
   target:
     entity:
-      integration: panasonic_cc
+      integration: panasonic_cc_dev
       domain: water_heater
   fields:
     weekly_schedule:

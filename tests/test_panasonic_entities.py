@@ -9,15 +9,15 @@ import pytest
 from aio_panasonic_comfort_cloud import PanasonicDeviceZone, WeeklyTimerPattern, constants
 from homeassistant.exceptions import ServiceValidationError
 
-from custom_components.panasonic_cc.panasonic.number import (
+from custom_components.panasonic_cc_dev.panasonic.number import (
     create_zone_damper_description,
 )
-from custom_components.panasonic_cc.panasonic.sensor import (
+from custom_components.panasonic_cc_dev.panasonic.sensor import (
     AIR_QUALITY_DESCRIPTION,
     create_zone_temperature_description,
     has_air_quality_sensor,
 )
-from custom_components.panasonic_cc.panasonic.switch import (
+from custom_components.panasonic_cc_dev.panasonic.switch import (
     CLOTHES_DRYING_DESCRIPTION,
     FIREPLACE_DESCRIPTION,
     IAUTOX_DESCRIPTION,

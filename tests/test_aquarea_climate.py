@@ -8,7 +8,7 @@ from unittest.mock import AsyncMock, MagicMock
 from aio_panasonic_comfort_cloud.constants import AquareaOperationStatus
 from homeassistant.components.climate import HVACMode
 
-from custom_components.panasonic_cc.aquarea.climate import (
+from custom_components.panasonic_cc_dev.aquarea.climate import (
     AquareaClimateEntity,
     AquareaClimateEntityDescription,
 )

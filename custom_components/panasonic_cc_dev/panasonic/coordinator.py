@@ -81,7 +81,7 @@ class PanasonicDeviceCoordinator(DataUpdateCoordinator[int]):
         self._device_info = device_info
         self._device: PanasonicDevice | None = None
         self._update_id = 0
-        self._store = Store(hass, version=1, key=f"panasonic_cc_{device_info.id}")
+        self._store = Store(hass, version=1, key=f"panasonic_cc_dev_{device_info.id}")
         self._refresh_task: asyncio.Task | None = None
         self._consecutive_failures = 0
         self._auth_failed = False

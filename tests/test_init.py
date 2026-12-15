@@ -16,8 +16,8 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.panasonic_cc import _is_connection_error
-from custom_components.panasonic_cc.const import (
+from custom_components.panasonic_cc_dev import _is_connection_error
+from custom_components.panasonic_cc_dev.const import (
     CONF_AUTO_POWER_ON,
     CONF_DEVICE_FETCH_INTERVAL,
     CONF_ENABLE_DAILY_ENERGY_SENSOR,
@@ -54,7 +54,7 @@ def make_entry(
 @pytest.fixture
 def api() -> Generator[MagicMock]:
     """Patch the Comfort Cloud client with an account that has no devices."""
-    with patch("custom_components.panasonic_cc.ApiClient") as client_cls:
+    with patch("custom_components.panasonic_cc_dev.ApiClient") as client_cls:
         client = client_cls.return_value
         client.start_session = AsyncMock()
         client.has_devices = True
@@ -76,7 +76,7 @@ async def test_setup_and_unload(hass: HomeAssistant, api: MagicMock) -> None:
     assert entry.state is ConfigEntryState.LOADED
     _, kwargs = api.client_cls.call_args
     assert kwargs["auto_power_on"] is False
-    assert kwargs["token_file_name"].endswith("panasonic_cc_user_example_com.tokens")
+    assert kwargs["token_file_name"].endswith("panasonic_cc_dev_user_example_com.tokens")
 
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
@@ -157,7 +157,7 @@ async def test_remove_entry_deletes_tokens(hass: HomeAssistant) -> None:
     entry = make_entry(hass)
 
     with patch(
-        "custom_components.panasonic_cc.async_remove_token_file"
+        "custom_components.panasonic_cc_dev.async_remove_token_file"
     ) as remove_tokens:
         await hass.config_entries.async_remove(entry.entry_id)
 

@@ -12,14 +12,14 @@ from aio_panasonic_comfort_cloud.constants import WeeklyTimerWeekday
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
-from custom_components.panasonic_cc.aquarea.coordinator import AquareaDeviceCoordinator
-from custom_components.panasonic_cc.const import (
+from custom_components.panasonic_cc_dev.aquarea.coordinator import AquareaDeviceCoordinator
+from custom_components.panasonic_cc_dev.const import (
     CONF_DEVICE_FETCH_INTERVAL,
     CONF_ENERGY_FETCH_INTERVAL,
 )
-from custom_components.panasonic_cc.error_handler import ErrorCategory
-from custom_components.panasonic_cc.hws.coordinator import HwsDeviceCoordinator
-from custom_components.panasonic_cc.panasonic.coordinator import (
+from custom_components.panasonic_cc_dev.error_handler import ErrorCategory
+from custom_components.panasonic_cc_dev.hws.coordinator import HwsDeviceCoordinator
+from custom_components.panasonic_cc_dev.panasonic.coordinator import (
     PanasonicDeviceCoordinator,
     PanasonicDeviceEnergyCoordinator,
     PanasonicWeeklyTimerCoordinator,
@@ -54,7 +54,7 @@ def api() -> MagicMock:
 def notify() -> MagicMock:
     """Capture the 'authentication expired' notification."""
     with patch(
-        "custom_components.panasonic_cc.panasonic.coordinator.async_create"
+        "custom_components.panasonic_cc_dev.panasonic.coordinator.async_create"
     ) as create:
         yield create
 
@@ -253,7 +253,7 @@ async def test_schedule_refresh_is_debounced(
     )
     with (
         patch.object(coordinator, "async_request_refresh", AsyncMock()) as refresh,
-        patch("custom_components.panasonic_cc.panasonic.coordinator.asyncio", fake_asyncio),
+        patch("custom_components.panasonic_cc_dev.panasonic.coordinator.asyncio", fake_asyncio),
     ):
         for _ in range(3):
             await coordinator.async_schedule_refresh()
@@ -420,12 +420,12 @@ def hws_device() -> SimpleNamespace:
 HEAT_PUMP_COORDINATORS = [
     pytest.param(
         AquareaDeviceCoordinator, "get_aquarea_device", "try_update_aquarea_device",
-        aquarea_device, "custom_components.panasonic_cc.aquarea.coordinator.async_create",
+        aquarea_device, "custom_components.panasonic_cc_dev.aquarea.coordinator.async_create",
         id="aquarea",
     ),
     pytest.param(
         HwsDeviceCoordinator, "get_hws_device", "try_update_hws_device",
-        hws_device, "custom_components.panasonic_cc.hws.coordinator.async_create",
+        hws_device, "custom_components.panasonic_cc_dev.hws.coordinator.async_create",
         id="hws",
     ),
 ]

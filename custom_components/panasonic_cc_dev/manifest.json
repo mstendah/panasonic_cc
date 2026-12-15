@@ -1,8 +1,12 @@
 {
-  "domain": "panasonic_cc",
-  "name": "Panasonic Comfort Cloud",
-  "after_dependencies": ["http"],
-  "codeowners": ["@sockless-coding"],
+  "domain": "panasonic_cc_dev",
+  "name": "Panasonic Comfort Cloud (dev)",
+  "after_dependencies": [
+    "http"
+  ],
+  "codeowners": [
+    "@sockless-coding"
+  ],
   "code_coverage": [
     "coordinator",
     "config_flow"
@@ -16,5 +20,5 @@
     "aio-panasonic-comfort-cloud==2026.11.0"
   ],
   "quality_scale": "silver",
-  "version": "2026.11.1"
+  "version": "2026.11.1-dev1"
 }

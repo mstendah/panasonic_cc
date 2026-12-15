@@ -4,7 +4,7 @@ from homeassistant.components.climate.const import (
     HVACMode, ClimateEntityFeature,
     PRESET_ECO, PRESET_NONE, PRESET_BOOST)
 
-DOMAIN = "panasonic_cc"
+DOMAIN = "panasonic_cc_dev"
 MANUFACTURER = "Panasonic"
 
 # Coordinator keys in hass.data[DOMAIN]

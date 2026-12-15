@@ -11,16 +11,16 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.panasonic_cc.aquarea.const import AQUAREA_WEEKLY_TIMER_COORDINATORS
-from custom_components.panasonic_cc.const import (
+from custom_components.panasonic_cc_dev.aquarea.const import AQUAREA_WEEKLY_TIMER_COORDINATORS
+from custom_components.panasonic_cc_dev.const import (
     AQUAREA_COORDINATORS,
     DATA_COORDINATORS,
     DOMAIN,
     ENERGY_COORDINATORS,
     HWS_COORDINATORS,
 )
-from custom_components.panasonic_cc.diagnostics import async_get_config_entry_diagnostics
-from custom_components.panasonic_cc.panasonic.const import WEEKLY_TIMER_COORDINATORS
+from custom_components.panasonic_cc_dev.diagnostics import async_get_config_entry_diagnostics
+from custom_components.panasonic_cc_dev.panasonic.const import WEEKLY_TIMER_COORDINATORS
 
 USERNAME = "person@example.com"
 PASSWORD = "hunter2"

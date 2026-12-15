@@ -11,8 +11,8 @@ from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.panasonic_cc.const import DOMAIN
-from custom_components.panasonic_cc.token_storage import (
+from custom_components.panasonic_cc_dev.const import DOMAIN
+from custom_components.panasonic_cc_dev.token_storage import (
     async_migrate_legacy_token_file,
     async_remove_token_file,
     get_token_file,
@@ -48,7 +48,7 @@ def legacy_file(tmp_path: Path) -> Path:
     """Point the legacy shared token file at a temporary path."""
     path = tmp_path / "legacy-settings"
     with patch(
-        "custom_components.panasonic_cc.token_storage.LEGACY_TOKEN_FILE", str(path)
+        "custom_components.panasonic_cc_dev.token_storage.LEGACY_TOKEN_FILE", str(path)
     ):
         yield path
 
@@ -58,7 +58,7 @@ def test_token_file_is_per_account(hass: HomeAssistant) -> None:
     first = get_token_file(hass, "User@Example.com")
     second = get_token_file(hass, "other@example.com")
 
-    assert first == hass.config.path(".storage", "panasonic_cc_user_example_com.tokens")
+    assert first == hass.config.path(".storage", "panasonic_cc_dev_user_example_com.tokens")
     assert first != second
 
 
@@ -121,7 +121,7 @@ async def test_migration_error_is_logged(
     legacy_file.write_text("legacy tokens")
 
     with patch(
-        "custom_components.panasonic_cc.token_storage.shutil.copyfile",
+        "custom_components.panasonic_cc_dev.token_storage.shutil.copyfile",
         side_effect=OSError("disk full"),
     ):
         await async_migrate_legacy_token_file(hass, USERNAME)
@@ -152,7 +152,7 @@ async def test_remove_error_is_logged(
     token_file.write_text("tokens")
 
     with patch(
-        "custom_components.panasonic_cc.token_storage.os.remove",
+        "custom_components.panasonic_cc_dev.token_storage.os.remove",
         side_effect=OSError("busy"),
     ):
         await async_remove_token_file(hass, USERNAME)

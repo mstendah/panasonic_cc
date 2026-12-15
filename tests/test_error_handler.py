@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 import pytest
 from aiohttp import ClientResponseError
 
-from custom_components.panasonic_cc.error_handler import (
+from custom_components.panasonic_cc_dev.error_handler import (
     ErrorCategory,
     classify_error,
     friendly_error_for_command_failure,
@@ -114,7 +114,7 @@ def test_recoverable_and_persistent(
     category: ErrorCategory, recoverable: bool, persistent: bool
 ) -> None:
     """Each category is either self-healing, needs the user, or neither."""
-    from custom_components.panasonic_cc.error_handler import FriendlyError
+    from custom_components.panasonic_cc_dev.error_handler import FriendlyError
 
     friendly = FriendlyError(category=category, title="t", message="m")
 

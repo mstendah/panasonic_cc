@@ -5,11 +5,11 @@ from homeassistant.components.climate import ClimateEntity
 from homeassistant.components.water_heater import WaterHeaterEntity
 from homeassistant.const import UnitOfTemperature
 
-from custom_components.panasonic_cc.aquarea.climate import AquareaClimateEntity
-from custom_components.panasonic_cc.aquarea.water_heater import AquareaWaterHeater
-from custom_components.panasonic_cc.compat import NativeTemperatureCompat
-from custom_components.panasonic_cc.hws.water_heater import HwsWaterHeater
-from custom_components.panasonic_cc.panasonic.climate import PanasonicClimateEntity
+from custom_components.panasonic_cc_dev.aquarea.climate import AquareaClimateEntity
+from custom_components.panasonic_cc_dev.aquarea.water_heater import AquareaWaterHeater
+from custom_components.panasonic_cc_dev.compat import NativeTemperatureCompat
+from custom_components.panasonic_cc_dev.hws.water_heater import HwsWaterHeater
+from custom_components.panasonic_cc_dev.panasonic.climate import PanasonicClimateEntity
 
 
 class _Climate(NativeTemperatureCompat, ClimateEntity):

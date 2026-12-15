@@ -9,8 +9,8 @@ import voluptuous as vol
 from aio_panasonic_comfort_cloud import WeeklyTimer, constants
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 
-from custom_components.panasonic_cc.panasonic.switch import PanasonicWeeklyTimerSwitch
-from custom_components.panasonic_cc.switch import (
+from custom_components.panasonic_cc_dev.panasonic.switch import PanasonicWeeklyTimerSwitch
+from custom_components.panasonic_cc_dev.switch import (
     WEEKDAYS_SCHEMA,
     WEEKLY_TIMER_PATTERN_SCHEMA,
 )

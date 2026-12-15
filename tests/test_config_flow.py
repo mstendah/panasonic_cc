@@ -16,7 +16,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.panasonic_cc.const import DOMAIN
+from custom_components.panasonic_cc_dev.const import DOMAIN
 
 OLD_CREDENTIALS = {CONF_USERNAME: "old@example.com", CONF_PASSWORD: "old-password"}
 NEW_CREDENTIALS = {CONF_USERNAME: "old@example.com", CONF_PASSWORD: "new-password"}
@@ -25,7 +25,7 @@ NEW_CREDENTIALS = {CONF_USERNAME: "old@example.com", CONF_PASSWORD: "new-passwor
 @pytest.fixture
 def api() -> Generator[MagicMock]:
     """Patch the Comfort Cloud client used by the config flow."""
-    with patch("custom_components.panasonic_cc.config_flow.ApiClient") as client_cls:
+    with patch("custom_components.panasonic_cc_dev.config_flow.ApiClient") as client_cls:
         client = client_cls.return_value
         client.has_devices = True
         client.start_session = AsyncMock()
@@ -41,7 +41,7 @@ def api() -> Generator[MagicMock]:
 def setup_entry() -> Generator[AsyncMock]:
     """Stop the flows from setting up the real integration."""
     with patch(
-        "custom_components.panasonic_cc.async_setup_entry", return_value=True
+        "custom_components.panasonic_cc_dev.async_setup_entry", return_value=True
     ) as mock_setup:
         yield mock_setup
 
@@ -212,7 +212,7 @@ async def test_reconfigure_account_change_removes_old_tokens(
 ) -> None:
     """Switching accounts deletes the old account's token file."""
     with patch(
-        "custom_components.panasonic_cc.config_flow.async_remove_token_file"
+        "custom_components.panasonic_cc_dev.config_flow.async_remove_token_file"
     ) as remove_tokens:
         result = await entry.start_reconfigure_flow(hass)
         await hass.config_entries.flow.async_configure(
@@ -229,7 +229,7 @@ async def test_reconfigure_same_account_keeps_tokens(
 ) -> None:
     """Changing only the password keeps the account's token file."""
     with patch(
-        "custom_components.panasonic_cc.config_flow.async_remove_token_file"
+        "custom_components.panasonic_cc_dev.config_flow.async_remove_token_file"
     ) as remove_tokens:
         result = await entry.start_reconfigure_flow(hass)
         await hass.config_entries.flow.async_configure(

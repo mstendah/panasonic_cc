@@ -9,13 +9,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.panasonic_cc.const import (
+from custom_components.panasonic_cc_dev.const import (
     CONF_OUTDOOR_UNITS,
     DATA_COORDINATORS,
     DOMAIN,
 )
-from custom_components.panasonic_cc.panasonic import build_outdoor_unit_groups
-from custom_components.panasonic_cc.panasonic.coordinator import (
+from custom_components.panasonic_cc_dev.panasonic import build_outdoor_unit_groups
+from custom_components.panasonic_cc_dev.panasonic.coordinator import (
     PanasonicOutdoorUnitEnergyCoordinator,
 )
 
@@ -142,11 +142,11 @@ async def test_setup_creates_one_energy_coordinator_per_outdoor_unit(
 
     from homeassistant.helpers import device_registry as dr
 
-    from custom_components.panasonic_cc.const import (
+    from custom_components.panasonic_cc_dev.const import (
         CONF_ENABLE_DAILY_ENERGY_SENSOR,
         ENERGY_COORDINATORS,
     )
-    from custom_components.panasonic_cc.panasonic import async_setup_panasonic
+    from custom_components.panasonic_cc_dev.panasonic import async_setup_panasonic
 
     entry = MockConfigEntry(
         domain=DOMAIN,
@@ -179,15 +179,15 @@ async def test_setup_creates_one_energy_coordinator_per_outdoor_unit(
 
     with (
         patch(
-            "custom_components.panasonic_cc.panasonic.PanasonicDeviceCoordinator",
+            "custom_components.panasonic_cc_dev.panasonic.PanasonicDeviceCoordinator",
             side_effect=fake_device_coordinator,
         ),
         patch(
-            "custom_components.panasonic_cc.panasonic.PanasonicDeviceEnergyCoordinator",
+            "custom_components.panasonic_cc_dev.panasonic.PanasonicDeviceEnergyCoordinator",
             side_effect=fake_energy_coordinator,
         ),
         patch(
-            "custom_components.panasonic_cc.panasonic.PanasonicOutdoorUnitEnergyCoordinator",
+            "custom_components.panasonic_cc_dev.panasonic.PanasonicOutdoorUnitEnergyCoordinator",
             side_effect=lambda _h, _c, _a, device, group_id, name: SimpleNamespace(
                 device_id=group_id,
                 source=device.id,
@@ -195,7 +195,7 @@ async def test_setup_creates_one_energy_coordinator_per_outdoor_unit(
             ),
         ),
         patch(
-            "custom_components.panasonic_cc.panasonic.PanasonicWeeklyTimerCoordinator",
+            "custom_components.panasonic_cc_dev.panasonic.PanasonicWeeklyTimerCoordinator",
             side_effect=lambda *_a: SimpleNamespace(
                 async_config_entry_first_refresh=AsyncMock(side_effect=ValueError)
             ),
