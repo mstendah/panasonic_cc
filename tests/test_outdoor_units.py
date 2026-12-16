@@ -391,7 +391,7 @@ async def test_moving_a_device_into_a_multisplitter_keeps_its_entities(
     from homeassistant.config_entries import ConfigSubentryData
     from homeassistant.helpers import device_registry as dr, entity_registry as er
 
-    from custom_components.panasonic_cc.subentries import register_device
+    from custom_components.panasonic_cc_dev.subentries import register_device
 
     entry = _entry_with_devices(
         hass,
